@@ -1411,85 +1411,46 @@ class _HomePageState extends State<HomePage>
                     height: 180,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color:
-                              (_isConnected
-                                      ? AppColors.connected
-                                      : Colors.black)
-                                  .withValues(
-                                    alpha: _isConnected ? 0.45 : 0.28,
-                                  ),
-                          blurRadius: _isConnected ? 46 : 38,
-                          offset: const Offset(0, 18),
+                      color: _isConnected
+                          ? const Color(0xFF126046)
+                          : Theme.of(context).colorScheme.surface,
+                      border: Border.all(
+                        color: _isConnected
+                            ? AppColors.connected
+                            : primaryColor,
+                        width: 2,
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (_isConnecting)
+                          const SizedBox(
+                            width: 36,
+                            height: 36,
+                            child: CircularProgressIndicator(
+                              color: AppColors.warning,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        else
+                          Icon(
+                            Icons.power_settings_new_rounded,
+                            size: 52,
+                            color: contentColor,
+                          ),
+                        const SizedBox(height: 8),
+                        Text(
+                          _statusText,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontFamily: 'SpaceMono',
+                            fontWeight: FontWeight.w700,
+                            color: contentColor,
+                            letterSpacing: 2,
+                          ),
                         ),
                       ],
-                    ),
-                    child: ClipOval(
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: _isConnected
-                                ? RadialGradient(
-                                    colors: [
-                                      AppColors.connected.withValues(
-                                        alpha: 0.98,
-                                      ),
-                                      AppColors.connected.withValues(
-                                        alpha: 0.74,
-                                      ),
-                                      const Color(0xFF0A7E3C),
-                                    ],
-                                  )
-                                : RadialGradient(
-                                    colors: [
-                                      Colors.white.withValues(alpha: 0.22),
-                                      primaryColor.withValues(alpha: 0.12),
-                                      Colors.white.withValues(alpha: 0.055),
-                                    ],
-                                  ),
-                            border: Border.all(
-                              color: _isConnected
-                                  ? Colors.white.withValues(alpha: 0.50)
-                                  : Colors.white.withValues(alpha: 0.22),
-                              width: _isConnected ? 1.4 : 1,
-                            ),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              if (_isConnecting)
-                                const SizedBox(
-                                  width: 36,
-                                  height: 36,
-                                  child: CircularProgressIndicator(
-                                    color: AppColors.warning,
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              else
-                                Icon(
-                                  Icons.power_settings_new_rounded,
-                                  size: 52,
-                                  color: contentColor,
-                                ),
-                              const SizedBox(height: 8),
-                              Text(
-                                _statusText,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontFamily: 'SpaceMono',
-                                  fontWeight: FontWeight.w700,
-                                  color: contentColor,
-                                  letterSpacing: 2,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                     ),
                   ),
                 ],

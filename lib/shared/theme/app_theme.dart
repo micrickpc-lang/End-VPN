@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const neonBlue = Color(0xFF91DDF0);
+  static const neonBlue = Color(0xFF8FD4EE);
   static const crimson = Color(0xFFFF8EA0);
   static const deepDark = Color(0xFF111111);
 
-  static const darkBg = Color(0xFF101112);
-  static const darkSurface = Color(0xFF171819);
-  static const darkCard = Color(0xFF1D1E20);
+  static const darkBg = Color(0xFF0C131B);
+  static const darkSurface = Color(0xFF121D27);
+  static const darkCard = Color(0xFF17232F);
   static const darkBorder = Color(0x2EFFFFFF);
   static const darkText = Color(0xFFFFFFFF);
-  static const darkTextSub = Color(0xFFD8D4CA);
+  static const darkTextSub = Color(0xFFB5C4D0);
 
-  static const lightBg = Color(0xFFF0F4FF);
+  static const lightBg = Color(0xFFF1F4F7);
   static const lightSurface = Color(0xFFFFFFFF);
-  static const lightCard = Color(0xFFFAFBFF);
-  static const lightBorder = Color(0xFFDDE2F5);
+  static const lightCard = Color(0xFFFFFFFF);
+  static const lightBorder = Color(0xFFD1DBE2);
   static const lightText = Color(0xFF060711);
   static const lightTextSub = Color(0xFF303345);
 
@@ -38,7 +38,7 @@ class AppTheme {
         primary: AppColors.neonBlue,
         secondary: AppColors.crimson,
         surface: AppColors.darkSurface,
-        onPrimary: Colors.white,
+        onPrimary: AppColors.darkBg,
         onSurface: AppColors.darkText,
       ),
       fontFamily: 'Rajdhani',
@@ -53,8 +53,8 @@ class AppTheme {
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.lightBg,
       colorScheme: const ColorScheme.light(
-        primary: AppColors.neonBlue,
-        secondary: AppColors.crimson,
+        primary: Color(0xFF125B7A),
+        secondary: Color(0xFF9D3149),
         surface: AppColors.lightSurface,
         onPrimary: Colors.white,
         onSurface: AppColors.lightText,
@@ -101,18 +101,18 @@ class AppTheme {
         fontSize: 16,
         fontWeight: FontWeight.w400,
         color: primary,
-        fontFamily: 'SpaceMono',
+        fontFamily: 'sans-serif',
       ),
       bodyMedium: TextStyle(
         fontSize: 14,
         color: secondary,
-        fontFamily: 'SpaceMono',
+        fontFamily: 'sans-serif',
       ),
       labelLarge: TextStyle(
         fontSize: 13,
         fontWeight: FontWeight.w600,
         color: primary,
-        letterSpacing: 1.5,
+        letterSpacing: 0.3,
       ),
     );
   }
@@ -135,18 +135,18 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   });
 
   const AppThemeExtension.dark()
-      : bgColor = AppColors.darkBg,
-        cardColor = AppColors.darkCard,
-        borderColor = AppColors.darkBorder,
-        textSub = AppColors.darkTextSub,
-        isDark = true;
+    : bgColor = AppColors.darkBg,
+      cardColor = AppColors.darkCard,
+      borderColor = AppColors.darkBorder,
+      textSub = AppColors.darkTextSub,
+      isDark = true;
 
   const AppThemeExtension.light()
-      : bgColor = AppColors.lightBg,
-        cardColor = AppColors.lightCard,
-        borderColor = AppColors.lightBorder,
-        textSub = AppColors.lightTextSub,
-        isDark = false;
+    : bgColor = AppColors.lightBg,
+      cardColor = AppColors.lightCard,
+      borderColor = AppColors.lightBorder,
+      textSub = AppColors.lightTextSub,
+      isDark = false;
 
   @override
   AppThemeExtension copyWith({

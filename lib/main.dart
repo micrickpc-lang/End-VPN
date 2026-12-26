@@ -20,7 +20,7 @@ void main() async {
   final accentValue =
       prefs.getInt('accent_color') ?? AppColors.neonBlue.toARGB32();
   final tosAccepted = prefs.getBool('tos_accepted') ?? false;
-  final liquidGlass = prefs.getBool('liquid_glass') ?? true;
+  final liquidGlass = prefs.getBool('liquid_glass') ?? false;
 
   runApp(EndVpnApp(
     accentColor: Color(accentValue),
@@ -37,7 +37,7 @@ class EndVpnApp extends StatefulWidget {
     super.key,
     required this.accentColor,
     required this.tosAccepted,
-    this.liquidGlass = true,
+    this.liquidGlass = false,
   });
 
   static EndVpnAppState? of(BuildContext context) =>
