@@ -6,7 +6,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Remove broad package visibility if a dependency contributes it. -->
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:node="remove"
@@ -56,7 +55,6 @@
                 android:value="vpn_connection_status_notification" />
         </service>
 
-        <!-- Active VPN services qualify for systemExempted without alarm permission. -->
         <service
             android:name=".XrayVpnService"
             android:process=":xray"

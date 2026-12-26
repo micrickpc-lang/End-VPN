@@ -51,7 +51,6 @@ public partial class MainWindow : Window
         }
         catch
         {
-            // The layered in-window glass remains available when DWM effects are disabled.
         }
     }
 
