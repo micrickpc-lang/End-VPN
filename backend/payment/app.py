@@ -24,7 +24,6 @@ RETURN_URL = os.getenv("PAYMENT_RETURN_URL", "endvpn://payment/success")
 DB_PATH = os.getenv("PAYMENT_DB_PATH", "/data/payments.sqlite3")
 PORT = int(os.getenv("PORT", "8080"))
 
-# "CODE1:365,CODE2:30" -> {"CODE1": 365, "CODE2": 30}
 PROMO_CODES = {
     pair.split(":")[0].strip().upper(): int(pair.split(":")[1])
     for pair in os.getenv("PROMO_CODES", "").split(",")

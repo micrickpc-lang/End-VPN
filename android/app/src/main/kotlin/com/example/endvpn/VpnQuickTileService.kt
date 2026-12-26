@@ -45,7 +45,6 @@ class VpnQuickTileService : TileService() {
         }
     }
 
-    // The Intent overload is required on Android versions before API 34.
     @SuppressLint("StartActivityAndCollapseDeprecated")
     private fun openAppForConnect() {
         val intent = packageManager.getLaunchIntentForPackage(packageName)?.apply {

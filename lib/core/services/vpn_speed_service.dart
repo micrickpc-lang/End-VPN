@@ -1,8 +1,6 @@
 class VpnSpeedService {
   const VpnSpeedService._();
 
-  /// Native traffic events report bytes per second. Formatted values are a
-  /// fallback for platforms that only expose a human-readable speed.
   static double toMbps(dynamic raw) {
     if (raw is num) return raw <= 0 ? 0 : raw * 8 / 1000000;
     if (raw is! String) return 0;

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-/// Waits for the ad SDK's load callback rather than its request acknowledgment.
 class AdLoadGate {
   Future<bool>? _inFlight;
   Completer<bool>? _pending;

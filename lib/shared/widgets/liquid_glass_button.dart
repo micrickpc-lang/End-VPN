@@ -2,8 +2,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-/// iOS-26-style liquid glass lens: refracts the backdrop through a fragment
-/// shader (edge refraction, chromatic aberration, specular sweep, mirror rim).
 class LiquidGlassButton extends StatefulWidget {
   final double size;
   final Color stateColor;

@@ -23,7 +23,6 @@ class AdService {
     try {
       await (_initFuture ??= _initialize());
     } catch (_) {
-      // A transient SDK failure must not permanently disable later attempts.
       _initFuture = null;
       rethrow;
     }

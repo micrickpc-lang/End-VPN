@@ -481,9 +481,6 @@ class SingboxConfigService {
       ],
       'route': {
         'rules': [
-          // Exclude the companion xray.exe process from the tunnel: without
-          // this, TUN auto_route captures xray's own upstream connection to
-          // the VPS and loops it back through the socks outbound forever.
           {'process_name': 'xray.exe', 'outbound': 'direct'},
           {'protocol': 'dns', 'action': 'hijack-dns'},
           if (serverAddress != null) _directRuleForHost(serverAddress),
