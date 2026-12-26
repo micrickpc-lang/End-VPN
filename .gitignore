@@ -53,3 +53,5 @@ backend/payment/.env
 /installer/windows/*.zip
 /installer/custom/bin/
 /installer/custom/obj/
+
+/android/build/
